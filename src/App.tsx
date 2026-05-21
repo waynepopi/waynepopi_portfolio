@@ -78,7 +78,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
 ];
 
 // ─── Circuit Animation Component ─────────────────────────────────────────────
-const CircuitBackground: React.FC = () => (
+const CircuitBackground = React.memo(() => (
   <div
     className="fixed inset-0 overflow-hidden pointer-events-none z-0"
     aria-hidden="true"
@@ -111,7 +111,7 @@ const CircuitBackground: React.FC = () => (
       <div className="absolute top-1/2 right-1/2 w-48 h-48 bg-[#EC4899] rounded-full blur-[100px] opacity-[0.04]" />
     </div>
   </div>
-);
+));
 
 // ─── Tech Orbit Component ─────────────────────────────────────────────────────
 const TechOrbit: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -162,7 +162,7 @@ const TechOrbit: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 // ─── Section Heading Component ────────────────────────────────────────────────
-const SectionHeading: React.FC<{ label: string; title: string; accent: string }> = ({ label, title, accent }) => (
+const SectionHeading = React.memo(({ label, title, accent }: { label: string; title: string; accent: string }) => (
   <motion.div
     initial={{ opacity: 0, y: 24 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -176,14 +176,100 @@ const SectionHeading: React.FC<{ label: string; title: string; accent: string }>
     </h2>
     <div className="w-16 h-0.5 bg-gradient-to-r from-[#00D4FF] via-[#8B5CF6] to-[#EC4899] mx-auto mt-4" />
   </motion.div>
-);
+));
+
+// ─── Contact Form Component ───────────────────────────────────────────────────
+const ContactForm: React.FC = () => {
+  const [formData, setFormData] = useState<FormData>({ name: '', email: '', message: '' });
+  const [sending, setSending] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSending(true);
+    const text = encodeURIComponent(
+      `Hello Wayne,\n\nMy name is ${formData.name} and I came across your portfolio. You can reach me back at ${formData.email}.\n\n${formData.message}`
+    );
+    window.open(`https://wa.me/263785859500?text=${text}`, '_blank');
+    setTimeout(() => {
+      setSending(false);
+      setFormData({ name: '', email: '', message: '' });
+    }, 1000);
+  };
+
+  return (
+    <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-6 sm:p-8">
+      <div className="flex items-center gap-3 mb-6">
+        <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+          <MessageSquare size={20} className="text-green-400" />
+        </div>
+        <div>
+          <h3 className="font-bold text-white">Contact Wayne DEV</h3>
+          <p className="text-gray-500 text-xs">Your message will open in WhatsApp</p>
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-medium text-gray-400 mb-1.5">Your Name</label>
+            <input
+              type="text"
+              placeholder="John Doe"
+              value={formData.name}
+              onChange={e => setFormData({ ...formData, name: e.target.value })}
+              required
+              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:border-[#00D4FF]/60 focus:outline-none focus:ring-1 focus:ring-[#00D4FF]/30 transition-all text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-gray-400 mb-1.5">Email Address</label>
+            <input
+              type="email"
+              placeholder="john@example.com"
+              value={formData.email}
+              onChange={e => setFormData({ ...formData, email: e.target.value })}
+              required
+              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:border-[#00D4FF]/60 focus:outline-none focus:ring-1 focus:ring-[#00D4FF]/30 transition-all text-sm"
+            />
+          </div>
+        </div>
+        <div>
+          <label className="block text-xs font-medium text-gray-400 mb-1.5">Message</label>
+          <textarea
+            placeholder="Tell me about your project or just say hello..."
+            value={formData.message}
+            onChange={e => setFormData({ ...formData, message: e.target.value })}
+            required
+            rows={6}
+            className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:border-[#00D4FF]/60 focus:outline-none focus:ring-1 focus:ring-[#00D4FF]/30 transition-all resize-none text-sm"
+          />
+        </div>
+        <motion.button
+          type="submit"
+          disabled={sending}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          className="w-full py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:shadow-[0_0_24px_rgba(34,197,94,0.35)] transition-shadow disabled:opacity-60"
+        >
+          {sending ? (
+            <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.8 }} className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full" />
+          ) : (
+            <MessageSquare size={16} />
+          )}
+          {sending ? 'Opening WhatsApp...' : 'Send via WhatsApp'}
+        </motion.button>
+        <p className="text-center text-gray-600 text-xs">
+          This will open WhatsApp with your message pre-filled
+        </p>
+      </form>
+    </div>
+  );
+};
 
 // ─── App Component ────────────────────────────────────────────────────────────
 const App: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
-  const [formData, setFormData] = useState<FormData>({ name: '', email: '', message: '' });
-  const [sending, setSending] = useState(false);
 
   const sectionRefs = {
     hero: useRef<HTMLElement>(null),
@@ -218,19 +304,6 @@ const App: React.FC = () => {
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     setMenuOpen(false);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSending(true);
-    const text = encodeURIComponent(
-      `Hello Wayne,\n\nMy name is ${formData.name} and I came across your portfolio. You can reach me back at ${formData.email}.\n\n${formData.message}`
-    );
-    window.open(`https://wa.me/263785859500?text=${text}`, '_blank');
-    setTimeout(() => {
-      setSending(false);
-      setFormData({ name: '', email: '', message: '' });
-    }, 1000);
   };
 
   return (
@@ -870,72 +943,7 @@ const App: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.7 }}
               >
-                <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-6 sm:p-8">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
-                      <MessageSquare size={20} className="text-green-400" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-white">Contact Wayne DEV</h3>
-                      <p className="text-gray-500 text-xs">Your message will open in WhatsApp</p>
-                    </div>
-                  </div>
-
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-medium text-gray-400 mb-1.5">Your Name</label>
-                        <input
-                          type="text"
-                          placeholder="John Doe"
-                          value={formData.name}
-                          onChange={e => setFormData({ ...formData, name: e.target.value })}
-                          required
-                          className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:border-[#00D4FF]/60 focus:outline-none focus:ring-1 focus:ring-[#00D4FF]/30 transition-all text-sm"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-medium text-gray-400 mb-1.5">Email Address</label>
-                        <input
-                          type="email"
-                          placeholder="john@example.com"
-                          value={formData.email}
-                          onChange={e => setFormData({ ...formData, email: e.target.value })}
-                          required
-                          className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:border-[#00D4FF]/60 focus:outline-none focus:ring-1 focus:ring-[#00D4FF]/30 transition-all text-sm"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-gray-400 mb-1.5">Message</label>
-                      <textarea
-                        placeholder="Tell me about your project or just say hello..."
-                        value={formData.message}
-                        onChange={e => setFormData({ ...formData, message: e.target.value })}
-                        required
-                        rows={6}
-                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:border-[#00D4FF]/60 focus:outline-none focus:ring-1 focus:ring-[#00D4FF]/30 transition-all resize-none text-sm"
-                      />
-                    </div>
-                    <motion.button
-                      type="submit"
-                      disabled={sending}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="w-full py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:shadow-[0_0_24px_rgba(34,197,94,0.35)] transition-shadow disabled:opacity-60"
-                    >
-                      {sending ? (
-                        <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.8 }} className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full" />
-                      ) : (
-                        <MessageSquare size={16} />
-                      )}
-                      {sending ? 'Opening WhatsApp...' : 'Send via WhatsApp'}
-                    </motion.button>
-                    <p className="text-center text-gray-600 text-xs">
-                      This will open WhatsApp with your message pre-filled
-                    </p>
-                  </form>
-                </div>
+                <ContactForm />
               </motion.div>
             </div>
           </div>
