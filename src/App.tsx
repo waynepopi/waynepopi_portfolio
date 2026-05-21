@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu, X, Github, Linkedin, Mail, ExternalLink, Code2, Database, Globe,
   Smartphone, Server, Palette, MapPin, ChevronDown, MessageSquare,
