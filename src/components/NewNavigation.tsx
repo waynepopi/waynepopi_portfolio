@@ -93,6 +93,8 @@ const NewNavigation = ({ activeSection, setActiveSection }: NavigationProps) => 
                 href="https://github.com/waynepopi" 
                 target="_blank" 
                 rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                title="GitHub"
                 className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-slate-700/50 transition-all duration-300"
               >
                 <Github size={18} />
@@ -101,12 +103,16 @@ const NewNavigation = ({ activeSection, setActiveSection }: NavigationProps) => 
                 href="https://www.linkedin.com/in/wayne-popi-399129369/" 
                 target="_blank" 
                 rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                title="LinkedIn"
                 className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-slate-700/50 transition-all duration-300"
               >
                 <Linkedin size={18} />
               </a>
               <a 
                 href="mailto:waynepopy@gmail.com" 
+                aria-label="Email Me"
+                title="Email"
                 className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-slate-700/50 transition-all duration-300"
               >
                 <Mail size={18} />
@@ -125,6 +131,8 @@ const NewNavigation = ({ activeSection, setActiveSection }: NavigationProps) => 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="inline-flex items-center justify-center p-2 rounded-full text-gray-400 hover:text-white hover:bg-slate-800 focus:outline-none transition-colors"
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
             >
               {isMenuOpen ? (
                 <X className="block h-6 w-6" aria-hidden="true" />
@@ -140,6 +148,7 @@ const NewNavigation = ({ activeSection, setActiveSection }: NavigationProps) => 
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div 
+            id="mobile-menu"
             className="md:hidden fixed inset-0 bg-slate-900/95 backdrop-blur-sm z-40 pt-20 px-4"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -175,6 +184,8 @@ const NewNavigation = ({ activeSection, setActiveSection }: NavigationProps) => 
                   href="https://github.com/waynepopi" 
                   target="_blank" 
                   rel="noopener noreferrer"
+                  aria-label="GitHub Profile"
+                  title="GitHub"
                   className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-slate-700/50 transition-all duration-300"
                 >
                   <Github size={20} />
@@ -183,12 +194,16 @@ const NewNavigation = ({ activeSection, setActiveSection }: NavigationProps) => 
                   href="https://www.linkedin.com/in/wayne-popi-399129369/" 
                   target="_blank" 
                   rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
+                  title="LinkedIn"
                   className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-slate-700/50 transition-all duration-300"
                 >
                   <Linkedin size={20} />
                 </a>
                 <a 
                   href="mailto:waynepopy@gmail.com" 
+                  aria-label="Email Me"
+                  title="Email"
                   className="p-2 rounded-full text-gray-400 hover:text-white hover:bg-slate-700/50 transition-all duration-300"
                 >
                   <Mail size={20} />
