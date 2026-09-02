@@ -1,43 +1,53 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wayne Popi - Software Engineer Portfolio</title>
-    <meta name="description" content="Wayne Popi - Professional Software Engineer Portfolio" />
+    <title>Wayne Popi | Software Engineer Portfolio</title>
+    <meta
+      name="description"
+      content="Wayne Popi - Software Engineer specializing in modern, scalable web applications, React, TypeScript, and high-performance user experiences."
+    />
     <meta name="author" content="Wayne Popi" />
-    
-    <!-- Network Optimizations -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <meta name="theme-color" content="#08090d" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts Preconnect & Stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Preload Critical Assets -->
-    <link rel="preload" as="image" href="/screenshots/profile.jpg">
+    <!-- Preload Critical Hero Avatar -->
+    <link rel="preload" as="image" href="/screenshots/profile.jpg" />
 
-    <meta property="og:title" content="Wayne Popi - Software Engineer Portfolio" />
-    <meta property="og:description" content="Professional Software Engineer Portfolio" />
+    <!-- Open Graph / Meta -->
+    <meta property="og:title" content="Wayne Popi | Software Engineer" />
+    <meta
+      property="og:description"
+      content="Passionate software engineer building modern, scalable web applications with React, TypeScript, Node.js, and sleek UI."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:url" content="https://waynepopi.dev" />
+    <meta property="og:image" content="/screenshots/profile.jpg" />
 
+    <!-- Twitter Meta -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-    
+    <meta name="twitter:title" content="Wayne Popi | Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Passionate software engineer building modern, scalable web applications with React, TypeScript, Node.js, and sleek UI."
+    />
+    <meta name="twitter:image" content="/screenshots/profile.jpg" />
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#1e1e2e" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
   </head>
 
-  <body>
+  <body class="bg-[#08090d] text-zinc-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

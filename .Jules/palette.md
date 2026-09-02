@@ -1,1 +1,0 @@
-## 2024-05-15 - ARIA Labels on Icon Links\n**Learning:** Added `aria-label` and `title` to icon-only links for better screen reader and tooltip support. Also added `aria-expanded` and `aria-controls` to the mobile menu button for improved keyboard navigation.\n**Action:** Always include descriptive ARIA labels for non-text interactive elements like social icons.
