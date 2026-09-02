@@ -48,7 +48,7 @@ export const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
 
             {/* Bio */}
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-lg">
-              Designing and building clean, performant web applications and software systems. 
+              Designing and building clean, performant web applications and software systems.
               Focused on TypeScript, React ecosystems, reliable backends, and maintainable architectures.
             </p>
 
@@ -91,7 +91,7 @@ export const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
           >
             <div className="w-[260px] sm:w-[300px] md:w-[320px] aspect-square">
               <TechOrbit>
-                <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 bg-zinc-950">
+                <div className="relative w-full h-full rounded-full overflow-hidden border border-white/10 bg-zinc-950">
                   <img
                     src="/screenshots/profile.jpg"
                     alt="Wayne Popi"
