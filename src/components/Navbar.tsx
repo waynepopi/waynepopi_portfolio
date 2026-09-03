@@ -26,14 +26,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           onClick={() => onNavigate('hero')}
           className="group flex items-center gap-2 text-left"
-          aria-label="Wayne Popi - Home"
+          aria-label="Wayne/DEV - Home"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400 group-hover:scale-125 transition-transform" />
           <span className="text-sm font-semibold tracking-tight text-white group-hover:text-zinc-300 transition-colors">
-            wayne popi
+            Wayne
           </span>
           <span className="hidden sm:inline-block font-mono text-xs text-zinc-500">
-            / dev
+            /dev
           </span>
         </button>
 
