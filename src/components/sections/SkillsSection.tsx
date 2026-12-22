@@ -28,10 +28,10 @@ export const SkillsSection = React.forwardRef<HTMLElement>((_, ref) => {
               >
                 {/* Category Header */}
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 rounded-lg bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center text-zinc-300">
+                  <div className="w-8 h-8 rounded-lg bg-terracotta-50 border border-terracotta/20 flex items-center justify-center text-terracotta-600">
                     <Icon size={16} />
                   </div>
-                  <h3 className="font-semibold text-zinc-200 text-sm">
+                  <h3 className="font-semibold text-zinc-900 text-sm">
                     {category.title}
                   </h3>
                 </div>
@@ -41,7 +41,7 @@ export const SkillsSection = React.forwardRef<HTMLElement>((_, ref) => {
                   {category.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900/80 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors"
+                      className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#f8f5f0] border border-terracotta/15 text-zinc-700 hover:text-terracotta-700 hover:border-terracotta/35 hover:bg-terracotta-50 transition-colors"
                     >
                       {skill}
                     </span>

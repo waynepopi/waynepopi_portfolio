@@ -24,38 +24,51 @@ export default {
 				'mono': ['JetBrains Mono', 'Menlo', 'Monaco', 'Courier New', 'monospace'],
 			},
 			colors: {
-				border: 'rgba(255, 255, 255, 0.08)',
-				input: 'rgba(255, 255, 255, 0.08)',
-				ring: 'rgba(255, 255, 255, 0.2)',
-				background: '#090a0f',
-				foreground: '#f4f4f5',
+				border: 'rgba(194, 94, 78, 0.15)',
+				input: 'rgba(194, 94, 78, 0.1)',
+				ring: 'rgba(194, 94, 78, 0.25)',
+				background: '#f8f5f0',
+				foreground: '#1c1917',
 				primary: {
-					DEFAULT: '#ffffff',
-					foreground: '#090a0f'
+					DEFAULT: '#1c1917',
+					foreground: '#f8f5f0'
 				},
 				secondary: {
-					DEFAULT: '#18181b',
-					foreground: '#f4f4f5'
+					DEFAULT: '#fefbf5',
+					foreground: '#1c1917'
 				},
 				muted: {
-					DEFAULT: '#27272a',
-					foreground: '#a1a1aa'
+					DEFAULT: '#d6cbb8',
+					foreground: '#5d534a'
 				},
 				accent: {
-					DEFAULT: '#38bdf8',
-					foreground: '#090a0f'
+					DEFAULT: '#c25e4e',
+					foreground: '#f8f5f0'
 				},
 				card: {
-					DEFAULT: 'rgba(18, 20, 29, 0.6)',
-					foreground: '#f4f4f5'
+					DEFAULT: 'rgba(255, 250, 242, 0.8)',
+					foreground: '#1c1917'
 				},
 				obsidian: {
-					950: '#06070a',
-					900: '#090a0f',
-					850: '#0e1017',
-					800: '#13151f',
-					700: '#1c1f2e',
-					600: '#282c3f',
+					950: '#f8f5f0',
+					900: '#fefbf5',
+					850: '#fff9f3',
+					800: '#fef5e9',
+					700: '#fcf2e6',
+					600: '#faf1dc',
+				},
+				terracotta: {
+					DEFAULT: '#c25e4e',
+					50: '#fdf8f6',
+					100: '#f9ebe8',
+					200: '#f3dcd6',
+					300: '#e5b4a7',
+					400: '#d08c7d',
+					500: '#c25e4e',
+					600: '#a14a3e',
+					700: '#803f32',
+					800: '#60342d',
+					900: '#4a2b25',
 				}
 			},
 			borderRadius: {

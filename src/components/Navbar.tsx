@@ -19,7 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/[0.06]"
+      className="fixed top-0 left-0 right-0 z-50 glass border-b border-terracotta/15"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand / Name */}
@@ -28,8 +28,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="group flex items-center gap-2 text-left"
           aria-label="Wayne/DEV - Home"
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-400 group-hover:scale-125 transition-transform" />
-          <span className="text-sm font-semibold tracking-tight text-white group-hover:text-zinc-300 transition-colors">
+          <span className="w-2 h-2 rounded-full bg-terracotta group-hover:scale-125 transition-transform" />
+          <span className="text-sm font-semibold tracking-tight text-foreground group-hover:text-zinc-800 transition-colors">
             Wayne
           </span>
           <span className="hidden sm:inline-block font-mono text-xs text-zinc-500">
@@ -38,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1 bg-zinc-900/60 p-1 rounded-full border border-white/[0.08]" aria-label="Main Navigation">
+        <nav className="hidden md:flex items-center gap-1 bg-white/70 p-1 rounded-full border border-terracotta/15" aria-label="Main Navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -46,14 +46,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
                 className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-150 ${
-                  isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
+                  isActive ? 'text-terracotta-700' : 'text-zinc-600 hover:text-zinc-900'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeNav"
-                    className="absolute inset-0 bg-white/10 rounded-full border border-white/10 shadow-sm"
+                    className="absolute inset-0 bg-terracotta/10 rounded-full border border-terracotta/20 shadow-sm"
                     transition={{ type: 'spring', stiffness: 450, damping: 35 }}
                   />
                 )}
@@ -67,13 +67,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center gap-3">
           <button
             onClick={() => onNavigate('contact')}
-            className="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 text-xs font-medium rounded-full bg-white text-zinc-950 hover:bg-zinc-200 transition-colors"
+            className="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 text-xs font-medium rounded-full bg-terracotta-700 text-white hover:bg-terracotta-800 transition-colors shadow-sm"
           >
             Contact
           </button>
 
           <button
-            className="md:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+            className="md:hidden p-2 rounded-lg text-zinc-600 hover:text-zinc-900 hover:bg-terracotta/10 transition-colors"
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
           >

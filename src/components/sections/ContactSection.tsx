@@ -38,14 +38,14 @@ export const ContactSection = React.forwardRef<HTMLElement>((_, ref) => {
                     className="card-surface rounded-xl p-3.5 flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center text-zinc-300 group-hover:text-white transition-colors">
+                      <div className="w-8 h-8 rounded-lg bg-terracotta-50 border border-terracotta/20 flex items-center justify-center text-terracotta-600 group-hover:text-terracotta-700 transition-colors">
                         <Icon size={15} />
                       </div>
                       <div>
                         <div className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">
                           {c.label}
                         </div>
-                        <div className="text-xs sm:text-sm font-medium text-zinc-200 group-hover:text-white transition-colors">
+                        <div className="text-xs sm:text-sm font-medium text-zinc-800 group-hover:text-zinc-950 transition-colors">
                           {c.value}
                         </div>
                       </div>
@@ -53,7 +53,7 @@ export const ContactSection = React.forwardRef<HTMLElement>((_, ref) => {
 
                     <ArrowUpRight
                       size={14}
-                      className="text-zinc-500 group-hover:text-zinc-200 transition-colors"
+                      className="text-zinc-500 group-hover:text-terracotta-700 transition-colors"
                     />
                   </motion.a>
                 );

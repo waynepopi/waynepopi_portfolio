@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Navbar from '@/components/Navbar';
 import MobileMenu from '@/components/MobileMenu';
-import CircuitBackground from '@/components/CircuitBackground';
 import Footer from '@/components/Footer';
 import HeroSection from '@/components/sections/HeroSection';
 import AboutSection from '@/components/sections/AboutSection';
@@ -63,11 +62,9 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#08090d] text-zinc-100 selection:bg-white/15 selection:text-white">
+    <div className="relative min-h-screen bg-[#f8f5f0] text-zinc-900 selection:bg-terracotta/20 selection:text-terracotta-700">
       <Toaster />
       <Sonner />
-
-      <CircuitBackground />
 
       <Navbar
         activeSection={activeSection}

@@ -22,18 +22,18 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[100] flex flex-col bg-[#08090d]/95 backdrop-blur-xl p-6"
+          className="fixed inset-0 z-[100] flex flex-col bg-[#f8f5f0]/95 backdrop-blur-xl p-6"
         >
           <div className="flex items-center justify-between mb-10">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span className="text-sm font-semibold tracking-tight text-white">
+              <span className="w-2 h-2 rounded-full bg-terracotta" />
+              <span className="text-sm font-semibold tracking-tight text-zinc-900">
                 wayne popi
               </span>
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-full border border-white/10 text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+              className="p-2 rounded-full border border-terracotta/20 text-zinc-600 hover:text-zinc-900 hover:bg-terracotta/10 transition-colors"
               aria-label="Close menu"
             >
               <X size={20} />
@@ -49,25 +49,25 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                 exit={{ opacity: 0, y: 15 }}
                 transition={{ duration: 0.25, delay: i * 0.05 }}
                 onClick={() => onNavigate(item.id)}
-                className="group flex items-center justify-between p-4 rounded-xl border border-white/[0.06] bg-zinc-900/40 hover:bg-zinc-800/60 hover:border-white/15 transition-all text-left"
+                className="group flex items-center justify-between p-4 rounded-xl border border-terracotta/15 bg-white/70 hover:bg-white hover:border-terracotta/30 transition-all text-left"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs text-zinc-500 group-hover:text-zinc-300">
+                  <span className="font-mono text-xs text-terracotta-600 group-hover:text-terracotta-700">
                     0{i + 1}
                   </span>
-                  <span className="text-lg font-semibold text-zinc-200 group-hover:text-white">
+                  <span className="text-lg font-semibold text-zinc-800 group-hover:text-zinc-950">
                     {item.label}
                   </span>
                 </div>
                 <ArrowUpRight
                   size={16}
-                  className="text-zinc-500 group-hover:text-white transition-colors"
+                  className="text-zinc-500 group-hover:text-terracotta-700 transition-colors"
                 />
               </motion.button>
             ))}
           </nav>
 
-          <div className="flex gap-3 justify-center pt-8 border-t border-white/[0.06]">
+          <div className="flex gap-3 justify-center pt-8 border-t border-terracotta/15">
             {SOCIAL_LINKS.map((s) => {
               const Icon = s.icon;
               return (
@@ -76,7 +76,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-full border border-white/10 text-zinc-400 hover:text-white hover:border-white/25 transition-all"
+                  className="p-2.5 rounded-full border border-terracotta/20 text-zinc-600 hover:text-terracotta-700 hover:border-terracotta/40 transition-all"
                   aria-label={s.label}
                 >
                   <Icon size={16} />

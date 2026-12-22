@@ -27,7 +27,7 @@ export const ProjectsSection = React.forwardRef<HTMLElement>((_, ref) => {
             >
               <div>
                 {/* Thumbnail Frame */}
-                <div className="h-44 overflow-hidden relative bg-zinc-950 border-b border-white/[0.06]">
+                <div className="h-44 overflow-hidden relative bg-stone-100 border-b border-terracotta/15">
                   <img
                     src={project.image}
                     alt={project.title}
@@ -37,15 +37,15 @@ export const ProjectsSection = React.forwardRef<HTMLElement>((_, ref) => {
                     decoding="async"
                     className="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#fffaf2]/40 via-transparent to-transparent" />
                 </div>
 
                 {/* Content */}
                 <div className="p-5">
-                  <h3 className="font-semibold text-base text-zinc-100 mb-2 group-hover:text-white transition-colors">
+                  <h3 className="font-semibold text-base text-zinc-900 mb-2 group-hover:text-terracotta-700 transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-4">
+                  <p className="text-zinc-600 text-xs sm:text-sm leading-relaxed mb-4">
                     {project.description}
                   </p>
 
@@ -53,7 +53,7 @@ export const ProjectsSection = React.forwardRef<HTMLElement>((_, ref) => {
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-900/80 text-zinc-400 border border-zinc-800"
+                        className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#f8f5f0] text-zinc-700 border border-terracotta/15"
                       >
                         {t}
                       </span>
@@ -70,7 +70,7 @@ export const ProjectsSection = React.forwardRef<HTMLElement>((_, ref) => {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.99 }}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium bg-white text-zinc-950 hover:bg-zinc-200 transition-colors shadow-sm"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium bg-terracotta-700 text-white hover:bg-terracotta-800 transition-colors shadow-sm"
                 >
                   <span>Live Preview</span>
                   <ArrowUpRight size={13} />
@@ -81,7 +81,7 @@ export const ProjectsSection = React.forwardRef<HTMLElement>((_, ref) => {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.99 }}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium border border-white/10 hover:border-white/20 text-zinc-300 hover:text-white bg-zinc-900/50 transition-colors"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium border border-terracotta/20 hover:border-terracotta/40 text-zinc-700 hover:text-zinc-900 bg-white/70 hover:bg-white transition-colors"
                 >
                   <Github size={13} />
                   <span>Source</span>

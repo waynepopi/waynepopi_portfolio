@@ -24,30 +24,30 @@ export const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
             className="lg:col-span-7 space-y-7"
           >
             {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/[0.08] bg-zinc-900/60 text-xs text-zinc-300">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-terracotta/20 bg-white/70 text-xs text-zinc-900">
               <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
               </span>
-              <span className="text-zinc-400">Available for engineering roles</span>
-              <span className="text-zinc-600">•</span>
-              <span className="flex items-center gap-1 text-zinc-400">
-                <MapPin size={12} className="text-zinc-300" /> Zimbabwe
+              <span className="text-zinc-600">Available for engineering roles</span>
+              <span className="text-zinc-500">•</span>
+              <span className="flex items-center gap-1 text-zinc-600">
+                <MapPin size={12} /> Zimbabwe
               </span>
             </div>
 
             {/* Title & Tagline */}
             <div className="space-y-3">
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08]">
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-zinc-900 leading-[1.08]">
                 Wayne Popi
               </h1>
-              <p className="text-xl sm:text-2xl font-normal text-zinc-400 tracking-tight">
-                Software Engineer <span className="text-zinc-600">&</span> Full-Stack Developer
+              <p className="text-xl sm:text-2xl font-normal text-zinc-600 tracking-tight">
+                Software Engineer <span className="text-zinc-500">&</span> Full-Stack Developer
               </p>
             </div>
 
             {/* Bio */}
-            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-lg">
+            <p className="text-zinc-600 text-sm sm:text-base leading-relaxed max-w-lg">
               Designing and building clean, performant web applications and software systems.
               Focused on TypeScript, React ecosystems, reliable backends, and maintainable architectures.
             </p>
@@ -58,7 +58,7 @@ export const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
                 onClick={() => onNavigate('projects')}
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
-                className="px-5 py-2.5 rounded-lg font-medium text-xs sm:text-sm bg-white text-zinc-950 hover:bg-zinc-200 transition-colors flex items-center gap-2 shadow-sm"
+                className="px-5 py-2.5 rounded-lg font-medium text-xs sm:text-sm bg-terracotta-700 text-white hover:bg-terracotta-800 transition-colors flex items-center gap-2 shadow-sm"
               >
                 View Projects <ArrowUpRight size={15} />
               </motion.button>
@@ -66,7 +66,7 @@ export const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
                 onClick={() => onNavigate('contact')}
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
-                className="px-5 py-2.5 rounded-lg font-medium text-xs sm:text-sm border border-white/10 text-zinc-200 hover:text-white hover:border-white/25 hover:bg-white/[0.03] transition-all"
+                className="px-5 py-2.5 rounded-lg font-medium text-xs sm:text-sm border border-terracotta/25 text-zinc-700 hover:text-zinc-900 hover:border-terracotta/45 hover:bg-white/80 transition-all"
               >
                 Get in Touch
               </motion.button>
@@ -75,7 +75,7 @@ export const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
                 download
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
-                className="px-4 py-2.5 rounded-lg font-medium text-xs sm:text-sm text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.03] transition-all flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-lg font-medium text-xs sm:text-sm text-zinc-600 hover:text-zinc-800 hover:bg-white/60 transition-all flex items-center gap-1.5"
               >
                 <Download size={14} /> Resume
               </motion.a>
@@ -91,7 +91,7 @@ export const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
           >
             <div className="w-[260px] sm:w-[300px] md:w-[320px] aspect-square">
               <TechOrbit>
-                <div className="relative w-full h-full rounded-full overflow-hidden border border-white/10 bg-zinc-950">
+                <div className="relative w-full h-full rounded-full overflow-hidden border border-terracotta/20 bg-white/40 backdrop-blur-sm">
                   <img
                     src="/screenshots/profile.jpg"
                     alt="Wayne Popi"
@@ -99,7 +99,7 @@ export const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
                     height={320}
                     loading="eager"
                     decoding="async"
-                    className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500"
+                    className="w-full h-full object-cover grayscale-[15%] hover:grayscale-0 transition-all duration-500"
                     style={{ objectPosition: 'center 15%' }}
                   />
                 </div>
@@ -113,7 +113,7 @@ export const HeroSection = React.forwardRef<HTMLElement, HeroSectionProps>(
           onClick={() => onNavigate('about')}
           animate={{ y: [0, 4, 0] }}
           transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 text-zinc-500 hover:text-zinc-300 transition-colors p-2"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 text-zinc-500 hover:text-zinc-700 transition-colors p-2"
           aria-label="Scroll down to About section"
         >
           <ChevronDown size={20} />

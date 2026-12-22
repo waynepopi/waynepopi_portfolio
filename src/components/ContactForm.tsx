@@ -31,8 +31,8 @@ export const ContactForm: React.FC = () => {
   return (
     <div className="card-surface rounded-2xl p-6 sm:p-8">
       <div className="mb-6">
-        <h3 className="font-semibold text-white text-base sm:text-lg">Send a direct message</h3>
-        <p className="text-zinc-400 text-xs mt-1">
+        <h3 className="font-semibold text-zinc-900 text-base sm:text-lg">Send a direct message</h3>
+        <p className="text-zinc-600 text-xs mt-1">
           Inquiries, project opportunities, or technical collaboration.
         </p>
       </div>
@@ -40,7 +40,7 @@ export const ContactForm: React.FC = () => {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid sm:grid-cols-2 gap-3.5">
           <div>
-            <label htmlFor="contact-name" className="block text-xs font-mono text-zinc-400 mb-1.5 uppercase tracking-wider">
+            <label htmlFor="contact-name" className="block text-xs font-mono text-zinc-600 mb-1.5 uppercase tracking-wider">
               Name
             </label>
             <input
@@ -50,11 +50,11 @@ export const ContactForm: React.FC = () => {
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               required
-              className="w-full px-3.5 py-2.5 bg-zinc-900/80 border border-zinc-800 rounded-lg text-white placeholder-zinc-600 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500/50 transition-all text-xs sm:text-sm"
+              className="w-full px-3.5 py-2.5 bg-white/80 border border-terracotta/20 rounded-lg text-zinc-900 placeholder-zinc-400 focus:border-terracotta focus:outline-none focus:ring-1 focus:ring-terracotta/30 transition-all text-xs sm:text-sm"
             />
           </div>
           <div>
-            <label htmlFor="contact-email" className="block text-xs font-mono text-zinc-400 mb-1.5 uppercase tracking-wider">
+            <label htmlFor="contact-email" className="block text-xs font-mono text-zinc-600 mb-1.5 uppercase tracking-wider">
               Email
             </label>
             <input
@@ -64,12 +64,12 @@ export const ContactForm: React.FC = () => {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               required
-              className="w-full px-3.5 py-2.5 bg-zinc-900/80 border border-zinc-800 rounded-lg text-white placeholder-zinc-600 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500/50 transition-all text-xs sm:text-sm"
+              className="w-full px-3.5 py-2.5 bg-white/80 border border-terracotta/20 rounded-lg text-zinc-900 placeholder-zinc-400 focus:border-terracotta focus:outline-none focus:ring-1 focus:ring-terracotta/30 transition-all text-xs sm:text-sm"
             />
           </div>
         </div>
         <div>
-          <label htmlFor="contact-message" className="block text-xs font-mono text-zinc-400 mb-1.5 uppercase tracking-wider">
+          <label htmlFor="contact-message" className="block text-xs font-mono text-zinc-600 mb-1.5 uppercase tracking-wider">
             Message
           </label>
           <textarea
@@ -79,7 +79,7 @@ export const ContactForm: React.FC = () => {
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
             required
             rows={5}
-            className="w-full px-3.5 py-2.5 bg-zinc-900/80 border border-zinc-800 rounded-lg text-white placeholder-zinc-600 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500/50 transition-all resize-none text-xs sm:text-sm"
+            className="w-full px-3.5 py-2.5 bg-white/80 border border-terracotta/20 rounded-lg text-zinc-900 placeholder-zinc-400 focus:border-terracotta focus:outline-none focus:ring-1 focus:ring-terracotta/30 transition-all resize-none text-xs sm:text-sm"
           />
         </div>
         <motion.button
@@ -87,13 +87,13 @@ export const ContactForm: React.FC = () => {
           disabled={sending}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.99 }}
-          className="w-full py-2.5 rounded-lg font-medium text-xs sm:text-sm flex items-center justify-center gap-2 bg-white text-zinc-950 hover:bg-zinc-200 transition-colors disabled:opacity-50 shadow-sm"
+          className="w-full py-2.5 rounded-lg font-medium text-xs sm:text-sm flex items-center justify-center gap-2 bg-terracotta-700 text-white hover:bg-terracotta-800 transition-colors disabled:opacity-50 shadow-sm"
         >
           {sending ? (
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 0.8 }}
-              className="w-4 h-4 border-2 border-zinc-400 border-t-zinc-950 rounded-full"
+              className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full"
             />
           ) : (
             <>
