@@ -1,5 +1,5 @@
+import animate from "tailwindcss-animate";
 import type { Config } from "tailwindcss";
-import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
@@ -20,82 +20,142 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				'sans': ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-				'mono': ['JetBrains Mono', 'Menlo', 'Monaco', 'Courier New', 'monospace'],
+				'inter': ['Inter', 'sans-serif'],
+				'mono': ['JetBrains Mono', 'monospace'],
 			},
 			colors: {
-				border: 'rgba(194, 94, 78, 0.15)',
-				input: 'rgba(194, 94, 78, 0.1)',
-				ring: 'rgba(194, 94, 78, 0.25)',
-				background: '#f8f5f0',
-				foreground: '#1c1917',
+				border: 'hsl(var(--border))',
+				input: 'hsl(var(--input))',
+				ring: 'hsl(var(--ring))',
+				background: 'hsl(var(--background))',
+				foreground: 'hsl(var(--foreground))',
 				primary: {
-					DEFAULT: '#1c1917',
-					foreground: '#f8f5f0'
+					DEFAULT: 'hsl(var(--primary))',
+					foreground: 'hsl(var(--primary-foreground))'
 				},
 				secondary: {
-					DEFAULT: '#fefbf5',
-					foreground: '#1c1917'
+					DEFAULT: 'hsl(var(--secondary))',
+					foreground: 'hsl(var(--secondary-foreground))'
+				},
+				destructive: {
+					DEFAULT: 'hsl(var(--destructive))',
+					foreground: 'hsl(var(--destructive-foreground))'
 				},
 				muted: {
-					DEFAULT: '#d6cbb8',
-					foreground: '#5d534a'
+					DEFAULT: 'hsl(var(--muted))',
+					foreground: 'hsl(var(--muted-foreground))'
 				},
 				accent: {
-					DEFAULT: '#c25e4e',
-					foreground: '#f8f5f0'
+					DEFAULT: 'hsl(var(--accent))',
+					foreground: 'hsl(var(--accent-foreground))'
+				},
+				popover: {
+					DEFAULT: 'hsl(var(--popover))',
+					foreground: 'hsl(var(--popover-foreground))'
 				},
 				card: {
-					DEFAULT: 'rgba(255, 250, 242, 0.8)',
-					foreground: '#1c1917'
+					DEFAULT: 'hsl(var(--card))',
+					foreground: 'hsl(var(--card-foreground))'
 				},
-				obsidian: {
-					950: '#f8f5f0',
-					900: '#fefbf5',
-					850: '#fff9f3',
-					800: '#fef5e9',
-					700: '#fcf2e6',
-					600: '#faf1dc',
+				// Hot professional colors
+				electric: {
+					blue: '#00D4FF',
+					purple: '#8B5CF6',
+					pink: '#EC4899',
+					orange: '#F97316',
+					green: '#10B981',
 				},
-				terracotta: {
-					DEFAULT: '#c25e4e',
-					50: '#fdf8f6',
-					100: '#f9ebe8',
-					200: '#f3dcd6',
-					300: '#e5b4a7',
-					400: '#d08c7d',
-					500: '#c25e4e',
-					600: '#a14a3e',
-					700: '#803f32',
-					800: '#60342d',
-					900: '#4a2b25',
+				neon: {
+					cyan: '#06B6D4',
+					lime: '#84CC16',
+					yellow: '#EAB308',
+					red: '#EF4444',
 				}
 			},
 			borderRadius: {
-				lg: '0.75rem',
-				md: '0.5rem',
-				sm: '0.375rem'
+				lg: 'var(--radius)',
+				md: 'calc(var(--radius) - 2px)',
+				sm: 'calc(var(--radius) - 4px)'
 			},
 			keyframes: {
 				'accordion-down': {
-					from: { height: '0' },
-					to: { height: 'var(--radix-accordion-content-height)' }
+					from: {
+						height: '0'
+					},
+					to: {
+						height: 'var(--radix-accordion-content-height)'
+					}
 				},
 				'accordion-up': {
-					from: { height: 'var(--radix-accordion-content-height)' },
-					to: { height: '0' }
+					from: {
+						height: 'var(--radix-accordion-content-height)'
+					},
+					to: {
+						height: '0'
+					}
 				},
-				'shimmer': {
-					'0%': { backgroundPosition: '200% 0' },
-					'100%': { backgroundPosition: '-200% 0' }
+				'gradient-text': {
+					'0%, 100%': {
+						'background-size': '200% 200%',
+						'background-position': 'left center'
+					},
+					'50%': {
+						'background-size': '200% 200%',
+						'background-position': 'right center'
+					}
+				},
+				'circuit-flow': {
+					'0%': { transform: 'translateX(-100%)', opacity: '0' },
+					'50%': { opacity: '1' },
+					'100%': { transform: 'translateX(100%)', opacity: '0' }
+				},
+				'pulse-glow': {
+					'0%, 100%': { 
+						boxShadow: '0 0 5px theme(colors.electric.blue), 0 0 10px theme(colors.electric.blue), 0 0 15px theme(colors.electric.blue)'
+					},
+					'50%': { 
+						boxShadow: '0 0 10px theme(colors.electric.blue), 0 0 20px theme(colors.electric.blue), 0 0 30px theme(colors.electric.blue)'
+					}
+				},
+				'float': {
+					'0%, 100%': { transform: 'translateY(0px)' },
+					'50%': { transform: 'translateY(-10px)' }
+				},
+				'slide-in-right': {
+					'0%': { transform: 'translateX(100%)', opacity: '0' },
+					'100%': { transform: 'translateX(0)', opacity: '1' }
+				},
+				'slide-in-left': {
+					'0%': { transform: 'translateX(-100%)', opacity: '0' },
+					'100%': { transform: 'translateX(0)', opacity: '1' }
+				},
+				'fade-in-up': {
+					'0%': { transform: 'translateY(30px)', opacity: '0' },
+					'100%': { transform: 'translateY(0)', opacity: '1' }
+				},
+				'fade-in': {
+					'0%': { opacity: '0' },
+					'100%': { opacity: '1' }
+				},
+				'slide-up': {
+					'0%': { transform: 'translateY(100%)', opacity: '0' },
+					'100%': { transform: 'translateY(0)', opacity: '1' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
-				'shimmer': 'shimmer 8s ease-in-out infinite',
+				'gradient-text': 'gradient-text 5s ease infinite',
+				'gradient-float': 'float 6s ease-in-out infinite',
+				'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+				'fade-in': 'fade-in 0.5s ease-out',
+				'slide-up': 'slide-up 0.5s ease-out',
+				'float': 'float 3s ease-in-out infinite',
+				'slide-in-right': 'slide-in-right 0.6s ease-out',
+				'slide-in-left': 'slide-in-left 0.6s ease-out',
+				'fade-in-up': 'fade-in-up 0.6s ease-out'
 			}
 		}
 	},
-	plugins: [tailwindcssAnimate],
+	plugins: [animate],
 } satisfies Config;
